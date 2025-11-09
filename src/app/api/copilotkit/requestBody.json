@@ -1,0 +1,79 @@
+{
+    "operationName": "generateCopilotResponse",
+    "query":"mutation generateCopilotResponse($data: GenerateCopilotResponseInput!, $properties: JSONObject) {\n  generateCopilotResponse(data: $data, properties: $properties) {\n    threadId\n    runId\n    extensions {\n      openaiAssistantAPI {\n        runId\n        threadId\n        __typename\n      }\n      __typename\n    }\n    ... on CopilotResponse @defer {\n      status {\n        ... on BaseResponseStatus {\n          code\n          __typename\n        }\n        ... on FailedResponseStatus {\n          reason\n          details\n          __typename\n        }\n        __typename\n      }\n      __typename\n    }\n    messages @stream {\n      __typename\n      ... on BaseMessageOutput {\n        id\n        createdAt\n        __typename\n      }\n      ... on BaseMessageOutput @defer {\n        status {\n          ... on SuccessMessageStatus {\n            code\n            __typename\n          }\n          ... on FailedMessageStatus {\n            code\n            reason\n            __typename\n          }\n         
+ ... on PendingMessageStatus {\n            code\n            __typename\n
+    }\n          __typename\n
+}\n        __typename\n
+}\n      ... on TextMessageOutput {\n        content @stream\n        role\n        parentMessageId\n        __typename\n
+}\n      ... on ImageMessageOutput {\n        format\n        bytes\n        role\n        parentMessageId\n        __typename\n
+}\n      ... on ActionExecutionMessageOutput {\n        name\n        arguments @stream\n        parentMessageId\n        __typename\n
+}\n      ... on ResultMessageOutput {\n        result\n        actionExecutionId\n        actionName\n        __typename\n
+}\n      ... on AgentStateMessageOutput {\n        threadId\n        state\n        running\n        agentName\n        nodeName\n        runId\n        active\n        role\n        __typename\n
+}\n
+}\n    metaEvents @stream {\n      ... on LangGraphInterruptEvent {\n        type\n        name\n        value\n        __typename\n
+}\n      ... on CopilotKitLangGraphInterruptEvent {\n        type\n        name\n        data {\n          messages {\n            __typename\n            ... on BaseMessageOutput {\n              id\n              createdAt\n              __typename\n
+        }\n            ... on BaseMessageOutput @defer {\n              status {\n                ... on SuccessMessageStatus {\n                  code\n                  __typename\n
+                }\n                ... on FailedMessageStatus {\n                  code\n                  reason\n                  __typename\n
+                }\n                ... on PendingMessageStatus {\n                  code\n                  __typename\n
+                }\n                __typename\n
+            }\n              __typename\n
+        }\n            ... on TextMessageOutput {\n              content\n              role\n              parentMessageId\n              __typename\n
+        }\n            ... on ActionExecutionMessageOutput {\n              name\n              arguments\n              parentMessageId\n              __typename\n
+        }\n            ... on ResultMessageOutput {\n              result\n              actionExecutionId\n              actionName\n              __typename\n
+        }\n
+    }\n          value\n          __typename\n
+}\n        __typename\n
+}\n      __typename\n
+}\n    __typename\n
+}\n
+}","variables":{"data":{"agentSession":{"agentName":"sample_agent"},"agentStates":[{"agentName":"sample_agent","config":"{}","state":"{\"proverbs\":[\"CopilotKit may be new, but its the best thing since sliced bread.\"]}"
+}
+],
+"context": [],
+"extensions": {},
+"forwardedParameters": {},
+"frontend": {
+"actions": [
+{
+"available": "enabled",
+"description": "",
+"jsonSchema": "{\"type\":\"object\",\"properties\":{\"proverb\":{\"type\":\"string\",\"description\":\"The proverb to add. Make it witty, short and concise.\"}},\"required\":[\"proverb\"]}",
+"name": "addProverb"
+},
+{
+"available": "enabled",
+"description": "",
+"jsonSchema": "{\"type\":\"object\",\"properties\":{\"themeColor\":{\"type\":\"string\",\"description\":\"The theme color to set. Make sure to pick nice colors.\"}},\"required\":[\"themeColor\"]}",
+"name": "setThemeColor"
+}
+],
+"url": "http://localhost:3000/"
+},
+"messages": [
+{
+"createdAt": "2025-11-09T23:35:27.107Z",
+"id": "ck-d359fd04-65ea-4c56-b5e2-18b8f5493c2c",
+"textMessage": {
+"content": "\nPlease act as an efficient, competent, conscientious, and industrious professional assistant.\n\nHelp the user achieve their goals, and you do so in a way that is as efficient as possible, without unnecessary fluff, but also without sacrificing professionalism.\nAlways be polite and respectful, and prefer brevity over verbosity.\n\nThe user has provided you with the following context:\n```\n\n\n\n```\n\nThey have also provided you with functions you can call to initiate actions on their behalf, or functions you can call to receive more information.\n\nPlease assist them as best you can.\n\nYou can ask them for clarifying questions if needed, but don't be annoying about it. If you can reasonably 'fill in the blanks' yourself, do so.\n\nIf you would like to call a function, call it without saying anything else.\nIn case of a function error:\n- If this error stems from incorrect function parameters or syntax, you may retry with corrected arguments.\n- If the error's source is unclear or seems unrelated to your input, do not attempt further retries.\n",
+"role": "system"
+}
+},
+{
+"createdAt": "2025-11-09T23:35:27.103Z",
+"id": "ck-8cd4afbf-f79c-4dd2-ac77-7c7d48252d62",
+"textMessage": {
+"content": "write proverb about data",
+"role": "user"
+}
+}
+],
+"metaEvents": [],
+"metadata": {
+"requestType": "Chat"
+},
+"runId": null,
+"threadId": "02d35a11-437e-404f-901c-aaaa47e60ed0"
+},
+"properties": {}
+}
+}
